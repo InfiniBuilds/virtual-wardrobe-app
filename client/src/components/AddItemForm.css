@@ -1,0 +1,104 @@
+/* client/src/components/AddItemForm.css */
+
+.add-item-form {
+  max-width: 600px; /* Limit the width of the form */
+  margin: 0 auto; /* Center the form */
+  padding: 30px;
+  background-color: var(--card-color); /* Use theme card color */
+  border: 1px solid var(--border-color); /* Use theme border color */
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.add-item-form h2 {
+  color: var(--accent-color); /* Use theme accent color */
+  text-align: center;
+  margin-bottom: 30px;
+  border-bottom: 2px solid var(--accent-color);
+  padding-bottom: 10px;
+}
+
+/* Style each form group (label + input) */
+.form-group {
+  margin-bottom: 20px;
+  text-align: left; /* Align labels to the left */
+}
+
+.form-group label {
+  display: block; /* Make label take its own line */
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: var(--text-color-secondary); /* Use secondary text color */
+}
+
+/* Style text inputs and file input */
+.form-group input[type="text"],
+.form-group input[type="file"] {
+  width: 100%; /* Make input fill the container */
+  padding: 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background-color: var(--bg-color); /* Use main background color */
+  color: var(--text-color); /* Use main text color */
+  box-sizing: border-box; /* Include padding and border in width */
+  font-family: var(--font-main);
+  font-size: 1em;
+}
+
+/* Style the file input button (often needs specific targeting) */
+.form-group input[type="file"]::file-selector-button {
+  background-color: var(--accent-color);
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-right: 10px;
+  transition: background-color 0.2s;
+}
+
+.form-group input[type="file"]::file-selector-button:hover {
+  background-color: #6a5acd; /* Slightly darker accent */
+}
+
+/* Style the submit button */
+.add-item-form button[type="submit"] {
+  display: block; /* Center button */
+  width: 100%;
+  background-color: var(--accent-color);
+  color: white;
+  border: none;
+  padding: 15px 25px;
+  border-radius: 8px;
+  font-size: 1.2em;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 30px; /* Add space above button */
+}
+
+.add-item-form button[type="submit"]:hover {
+  transform: scale(1.03); /* Slight grow effect */
+  box-shadow: 0 5px 15px rgba(123, 104, 238, 0.4); /* Accent color shadow */
+}
+
+/* Style the success/error message */
+.form-message {
+  margin-top: 20px;
+  padding: 10px;
+  border-radius: 5px;
+  text-align: center;
+  font-weight: 600;
+}
+
+.form-message.success {
+  background-color: rgba(40, 167, 69, 0.2); /* Green tint */
+  border: 1px solid #28a745;
+  color: #c3e6cb;
+}
+
+.form-message.error {
+  background-color: rgba(220, 53, 69, 0.2); /* Red tint */
+  border: 1px solid #dc3545;
+  color: #f5c6cb;
+}

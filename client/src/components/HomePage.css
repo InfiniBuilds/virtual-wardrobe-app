@@ -1,0 +1,127 @@
+/* client/src/components/HomePage.css */
+
+/* --- ANIMATIONS --- */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  /* Apply the animation to the whole page container */
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+/* --- HOMEPAGE SPECIFIC LAYOUT --- */
+.homepage-container {
+  padding: 20px; /* Add some padding around the homepage content */
+}
+
+.homepage-greeting {
+  font-size: 2.5em; /* Big and bold greeting */
+  font-weight: 700;
+  margin-bottom: 30px;
+  color: #ffffff; /* Brighter white for the main heading */
+  /* Animation added via className in HomePage.js */
+}
+
+/* Base "card" style for homepage widgets */
+.calendar-widget-home,
+.suggester-widget-home {
+  background-color: var(--card-color); /* Use theme variable */
+  border: 1px solid var(--border-color); /* Use theme variable */
+  border-radius: 12px;
+  padding: 25px;
+  margin-bottom: 25px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  animation: fadeIn 0.5s ease-in-out forwards;
+  opacity: 0; /* Start hidden for animation */
+  text-align: left; /* Default text alignment */
+}
+
+/* Apply animation delay to make them "pop" in */
+.calendar-widget-home {
+  animation-delay: 0.2s;
+}
+.suggester-widget-home {
+  animation-delay: 0.4s;
+}
+
+.calendar-widget-home h3,
+.suggester-widget-home h3 {
+  margin-top: 0;
+  color: var(--accent-color); /* Use theme variable */
+  font-size: 1.4em;
+  border-bottom: 2px solid var(--accent-color); /* Accent line */
+  padding-bottom: 10px;
+  margin-bottom: 20px; /* Space below heading */
+}
+
+.calendar-widget-home ul {
+  list-style-type: none;
+  padding-left: 0;
+  margin: 0;
+}
+.calendar-widget-home li {
+  font-size: 1.1em;
+  color: var(--text-color); /* Use theme variable */
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border-color); /* Use theme variable */
+}
+.calendar-widget-home li:last-child {
+  border-bottom: none;
+}
+
+/* --- SUGGESTER WIDGET STYLING --- */
+.suggester-widget-home {
+  text-align: center; /* Center the button */
+}
+
+.suggester-widget-home button {
+  background-color: var(--accent-color); /* Use theme variable */
+  color: white;
+  border: none;
+  padding: 15px 25px;
+  border-radius: 8px;
+  font-size: 1.2em;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 10px; /* Add some space above button */
+}
+
+.suggester-widget-home button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 5px 15px rgba(123, 104, 238, 0.4); /* Shadow in accent color */
+}
+
+.suggester-widget-home button:disabled {
+  background-color: #555; /* Darker grey for disabled */
+  cursor: not-allowed;
+  transform: scale(1);
+  box-shadow: none;
+}
+
+.suggestion-box-home {
+  margin-top: 25px;
+  padding: 20px;
+  background-color: rgba(123, 104, 238, 0.1); /* Faded accent color background */
+  border: 1px solid var(--accent-color); /* Use theme variable */
+  border-radius: 8px;
+  text-align: left;
+  line-height: 1.7;
+  color: var(--text-color); /* Use theme variable */
+}
+
+.suggestion-box-home h4 {
+  margin-top: 0;
+  color: var(--accent-color); /* Use theme variable */
+}
+
+/* --- RESPONSIVENESS (No change needed here, handled by App.css) --- */
+/* The main content area (.content-area) already handles responsiveness */

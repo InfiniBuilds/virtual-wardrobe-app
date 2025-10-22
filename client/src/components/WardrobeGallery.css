@@ -1,0 +1,104 @@
+/* client/src/components/WardrobeGallery.css */
+
+.gallery-container {
+  display: grid; /* (Unit 1: CSS3.0 Styles) */
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 20px; /* Space between items */
+}
+
+.clothing-item {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 10px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  transition: all 0.2s ease-in-out;
+}
+
+.clothing-item:hover {
+  /* Make it "pop" when you hover */
+  transform: translateY(-5px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.clothing-item img {
+  width: 100%;
+  height: 200px; /* Give all images a fixed height */
+  object-fit: cover; /* This makes them cover the space, not stretch */
+  border-radius: 4px;
+}
+
+.clothing-item h3 {
+  margin: 10px 0 5px 0;
+  font-size: 1.1em;
+}
+
+.clothing-item p {
+  margin: 5px 0;
+  font-size: 0.9em;
+  color: #666;
+}
+/* --- (NEW) Media Query for Responsiveness --- */
+
+/* This targets small phones (screens 480px wide or less) */
+@media (max-width: 480px) {
+  .gallery-container {
+    /* Change the smart grid to a 1-column grid */
+    grid-template-columns: 1fr;
+  }
+}
+/* client/src/components/WardrobeGallery.css */
+
+.gallery-container {
+  display: grid; 
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 20px; 
+}
+
+.clothing-item {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 10px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  transition: all 0.2s ease-in-out;
+}
+
+.clothing-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.clothing-item img {
+  width: 100%;
+  height: 200px; 
+  object-fit: cover; 
+  border-radius: 4px;
+}
+
+.clothing-item h3 {
+  margin: 10px 0 5px 0;
+  font-size: 1.1em;
+}
+
+.clothing-item p {
+  margin: 5px 0;
+  font-size: 0.9em;
+  color: #666;
+}
+
+/* --- Media Query for Responsiveness --- */
+@media (max-width: 480px) {
+  .gallery-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --- Dynamic Styling for Dirty Laundry --- */
+.clothing-item.dirty-laundry {
+  background-color: #fff6f6;
+  border-color: #e0baba;
+}
+
+.clothing-item.dirty-laundry p {
+  color: #9f1c1c;
+  font-weight: bold;
+}
