@@ -1,0 +1,374 @@
+/* client/src/components/HomePage.css */
+
+/* --- ANIMATIONS --- */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* --- HOMEPAGE SPECIFIC LAYOUT --- */
+.homepage-container {
+  padding: 40px 30px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.homepage-greeting {
+  font-size: 2.8em;
+  font-weight: 700;
+  margin-bottom: 40px;
+  color: #ffffff;
+  background: linear-gradient(135deg, #ffffff 0%, #a8b3ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.5px;
+  line-height: 1.2;
+}
+
+/* Base "card" style for homepage widgets */
+.calendar-widget-home,
+.suggester-widget-home {
+  background: linear-gradient(145deg, #2a2a2a 0%, #1f1f1f 100%);
+  border: 1px solid rgba(123, 104, 238, 0.2);
+  border-radius: 16px;
+  padding: 32px;
+  margin-bottom: 28px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3), 0 2px 8px rgba(123, 104, 238, 0.1);
+  animation: fadeIn 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  opacity: 0;
+  text-align: left;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.calendar-widget-home::before,
+.suggester-widget-home::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #7B68EE, #9D8FFF, #7B68EE);
+  background-size: 200% 100%;
+}
+
+.calendar-widget-home:hover,
+.suggester-widget-home:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4), 0 4px 12px rgba(123, 104, 238, 0.2);
+  border-color: rgba(123, 104, 238, 0.4);
+}
+
+/* Apply animation delay to make them "pop" in */
+.calendar-widget-home {
+  animation-delay: 0.2s;
+}
+.suggester-widget-home {
+  animation-delay: 0.4s;
+}
+
+.calendar-widget-home h3,
+.suggester-widget-home h3 {
+  margin-top: 0;
+  color: #ffffff;
+  font-size: 1.5em;
+  font-weight: 600;
+  padding-bottom: 16px;
+  margin-bottom: 24px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.calendar-widget-home h3::before,
+.suggester-widget-home h3::before {
+  content: '';
+  width: 4px;
+  height: 24px;
+  background: linear-gradient(180deg, #7B68EE, #9D8FFF);
+  border-radius: 2px;
+}
+
+.calendar-widget-home h3::after,
+.suggester-widget-home h3::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 60px;
+  height: 2px;
+  background: linear-gradient(90deg, #7B68EE, transparent);
+}
+
+.calendar-widget-home ul {
+  list-style-type: none;
+  padding-left: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.calendar-widget-home li {
+  font-size: 1.05em;
+  color: #e0e0e0;
+  padding: 16px 20px;
+  background: rgba(123, 104, 238, 0.05);
+  border-left: 3px solid #7B68EE;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.calendar-widget-home li::before {
+  content: '📅';
+  margin-right: 12px;
+  font-size: 1.2em;
+}
+
+.calendar-widget-home li:hover {
+  background: rgba(123, 104, 238, 0.12);
+  transform: translateX(4px);
+  border-left-color: #9D8FFF;
+}
+
+.calendar-widget-home li:last-child {
+  border-bottom: none;
+}
+
+/* --- SUGGESTER WIDGET STYLING --- */
+.suggester-widget-home {
+  text-align: center;
+}
+
+/* Occasion Input */
+.occasion-input-container {
+  margin: 20px 0;
+}
+
+.occasion-input {
+  width: 100%;
+  max-width: 600px;
+  padding: 14px 20px;
+  background: rgba(15, 15, 15, 0.6);
+  border: 1px solid rgba(123, 104, 238, 0.3);
+  border-radius: 12px;
+  color: #e8e8e8;
+  font-size: 1em;
+  font-family: inherit;
+  transition: all 0.3s ease;
+  text-align: center;
+}
+
+.occasion-input::placeholder {
+  color: #7a7a7a;
+  font-style: italic;
+}
+
+.occasion-input:focus {
+  outline: none;
+  border-color: rgba(123, 104, 238, 0.6);
+  background: rgba(15, 15, 15, 0.8);
+  box-shadow: 0 0 0 3px rgba(123, 104, 238, 0.1);
+}
+
+.suggester-widget-home button {
+  background: linear-gradient(135deg, #7B68EE 0%, #9D8FFF 100%);
+  color: white;
+  border: none;
+  padding: 18px 40px;
+  border-radius: 12px;
+  font-size: 1.15em;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  margin-top: 16px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(123, 104, 238, 0.3);
+}
+
+.suggester-widget-home button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.suggester-widget-home button:hover::before {
+  left: 100%;
+}
+
+.suggester-widget-home button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(123, 104, 238, 0.5);
+}
+
+.suggester-widget-home button:active {
+  transform: translateY(0);
+}
+
+.suggester-widget-home button:disabled {
+  background: linear-gradient(135deg, #3a3a3a 0%, #2a2a2a 100%);
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+  opacity: 0.6;
+}
+
+.suggestion-box-home {
+  margin-top: 32px;
+  padding: 28px;
+  background: linear-gradient(145deg, rgba(123, 104, 238, 0.08) 0%, rgba(123, 104, 238, 0.03) 100%);
+  border: 1px solid rgba(123, 104, 238, 0.3);
+  border-radius: 12px;
+  text-align: left;
+  line-height: 1.8;
+  color: #e0e0e0;
+  position: relative;
+  animation: fadeIn 0.4s ease;
+}
+
+.suggestion-box-home::before {
+  content: '✨';
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  font-size: 2em;
+  opacity: 0.3;
+}
+
+.suggestion-box-home h4 {
+  margin-top: 0;
+  margin-bottom: 16px;
+  color: #9D8FFF;
+  font-size: 1.2em;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.suggestion-box-home h4::before {
+  content: '🎨';
+  font-size: 1.3em;
+}
+
+.suggestion-box-home p {
+  margin: 12px 0;
+  font-size: 1.05em;
+}
+
+/* Suggested Items Grid */
+.suggested-items-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(123, 104, 238, 0.2);
+}
+
+.suggested-item-card {
+  background: linear-gradient(145deg, rgba(123, 104, 238, 0.08), rgba(123, 104, 238, 0.03));
+  border: 1px solid rgba(123, 104, 238, 0.2);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.suggested-item-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(123, 104, 238, 0.5);
+  box-shadow: 0 8px 20px rgba(123, 104, 238, 0.2);
+}
+
+.suggested-item-card img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.suggested-item-card:hover img {
+  transform: scale(1.05);
+}
+
+.suggested-item-info {
+  padding: 12px;
+  text-align: center;
+}
+
+.suggested-item-info h5 {
+  margin: 0 0 4px 0;
+  color: #ffffff;
+  font-size: 1em;
+  font-weight: 600;
+}
+
+.suggested-item-info p {
+  margin: 0;
+  color: #a0a0a0;
+  font-size: 0.9em;
+}
+
+/* Loading State */
+.loading-shimmer {
+  background: linear-gradient(90deg, #2a2a2a 0%, #3a3a3a 50%, #2a2a2a 100%);
+  background-size: 1000px 100%;
+  animation: shimmer 2s infinite linear;
+  border-radius: 8px;
+  height: 20px;
+  margin: 12px 0;
+}
+
+/* --- RESPONSIVENESS --- */
+@media (max-width: 768px) {
+  .homepage-container {
+    padding: 24px 16px;
+  }
+  
+  .homepage-greeting {
+    font-size: 2em;
+    margin-bottom: 28px;
+  }
+  
+  .calendar-widget-home,
+  .suggester-widget-home {
+    padding: 24px;
+    margin-bottom: 20px;
+  }
+  
+  .suggester-widget-home button {
+    padding: 16px 32px;
+    font-size: 1.05em;
+  }
+}

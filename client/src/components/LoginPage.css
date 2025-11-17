@@ -1,0 +1,304 @@
+.login-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0f0f0f 0%, #1a1a1a 50%, #0f0f0f 100%);
+  background-size: 400% 400%;
+  animation: gradientShift 15s ease infinite;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  position: relative;
+  overflow: hidden;
+}
+
+.login-container::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(123, 104, 238, 0.1) 0%, transparent 70%);
+  animation: rotate 20s linear infinite;
+}
+
+@keyframes gradientShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.login-card {
+  background: linear-gradient(145deg, rgba(31, 31, 31, 0.95) 0%, rgba(26, 26, 26, 0.95) 100%);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(123, 104, 238, 0.3);
+  border-radius: 24px;
+  padding: 48px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5), 0 0 80px rgba(123, 104, 238, 0.15);
+  max-width: 440px;
+  width: 100%;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+  animation: cardFloat 6s ease-in-out infinite;
+}
+
+@keyframes cardFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+.login-header h1 {
+  color: #ffffff;
+  margin-bottom: 12px;
+  font-size: 32px;
+  font-weight: 700;
+  background: linear-gradient(135deg, #ffffff 0%, #9D8FFF 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.5px;
+}
+
+.login-header p {
+  color: #a0a0a0;
+  margin-bottom: 36px;
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.auth-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.auth-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 14px 20px;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+
+.auth-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.auth-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.google-btn {
+  background: linear-gradient(135deg, #4285f4 0%, #5a95f5 100%);
+  box-shadow: 0 4px 16px rgba(66, 133, 244, 0.3);
+}
+
+.google-btn:hover {
+  background: linear-gradient(135deg, #357ae8 0%, #4a85e8 100%);
+  box-shadow: 0 8px 24px rgba(66, 133, 244, 0.5);
+}
+
+.auth-icon {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+
+.divider {
+  position: relative;
+  margin: 30px 0;
+  text-align: center;
+}
+
+.divider::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: #ddd;
+}
+
+.divider span {
+  background: linear-gradient(145deg, rgba(31, 31, 31, 0.95) 0%, rgba(26, 26, 26, 0.95) 100%);
+  padding: 0 15px;
+  color: #a0a0a0;
+  font-size: 14px;
+  position: relative;
+  z-index: 1;
+}
+
+/* Auth Form */
+.auth-form {
+  margin: 24px 0;
+}
+
+.form-group {
+  margin-bottom: 16px;
+  position: relative;
+}
+
+.auth-input {
+  width: 100%;
+  padding: 14px 18px;
+  background: rgba(15, 15, 15, 0.6);
+  border: 1px solid rgba(123, 104, 238, 0.3);
+  border-radius: 12px;
+  color: #e8e8e8;
+  font-size: 1em;
+  font-family: inherit;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+}
+
+.auth-input::placeholder {
+  color: #7a7a7a;
+}
+
+.auth-input:focus {
+  outline: none;
+  border-color: rgba(123, 104, 238, 0.6);
+  background: rgba(15, 15, 15, 0.8);
+  box-shadow: 0 0 0 3px rgba(123, 104, 238, 0.1);
+}
+
+.password-group {
+  position: relative;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: #a0a0a0;
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.3s ease;
+}
+
+.password-toggle:hover {
+  color: #7B68EE;
+}
+
+.password-toggle svg {
+  stroke-width: 2;
+}
+
+.primary-btn {
+  width: 100%;
+  background: linear-gradient(135deg, #7B68EE 0%, #9D8FFF 100%);
+  margin-top: 8px;
+}
+
+.error-message {
+  background: linear-gradient(145deg, rgba(220, 53, 69, 0.15), rgba(220, 53, 69, 0.05));
+  border: 1px solid rgba(220, 53, 69, 0.5);
+  color: #ff8a8a;
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  font-size: 0.95em;
+  text-align: center;
+}
+
+.success-message {
+  background: linear-gradient(145deg, rgba(40, 167, 69, 0.15), rgba(40, 167, 69, 0.05));
+  border: 1px solid rgba(40, 167, 69, 0.5);
+  color: #7dff9f;
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  font-size: 0.95em;
+  text-align: center;
+}
+
+.toggle-mode {
+  text-align: center;
+  margin: 20px 0;
+}
+
+.toggle-mode p {
+  color: #a0a0a0;
+  font-size: 0.95em;
+}
+
+.toggle-btn {
+  background: none;
+  border: none;
+  color: #7B68EE;
+  font-weight: 600;
+  cursor: pointer;
+  margin-left: 6px;
+  transition: color 0.3s ease;
+  font-size: 1em;
+}
+
+.toggle-btn:hover {
+  color: #9D8FFF;
+  text-decoration: underline;
+}
+
+/* Loading animation */
+.auth-btn:disabled::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  animation: loading 1.5s infinite;
+}
+
+@keyframes loading {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+/* Responsive design */
+@media (max-width: 480px) {
+  .login-card {
+    padding: 30px 20px;
+    margin: 10px;
+  }
+  
+  .login-header h1 {
+    font-size: 24px;
+  }
+  
+  .auth-btn {
+    padding: 12px 16px;
+    font-size: 14px;
+  }
+}
